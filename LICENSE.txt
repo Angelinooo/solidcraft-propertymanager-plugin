@@ -1,0 +1,11 @@
+PROPERTYMANAGER SOFTWARE LICENSE
+
+Copyright (c) 2026 PropertyManager copyright holders. All rights reserved.
+
+Permission is granted to download and use unmodified copies of PropertyManager for personal, educational, and commercial purposes, including use in a business or in paid work. Permission is also granted to share unmodified copies, provided this license and the accompanying third-party notices are included.
+
+This license does not grant permission to modify, adapt, create derivative versions of, or distribute modified versions of PropertyManager, except to the extent that applicable law permits such acts regardless of this restriction. All other rights are reserved.
+
+Third-party components are governed by their own licenses and notices, which are not restricted by this license. In particular, the SolidCraft interface definition identified in source/THIRD-PARTY-NOTICE.txt is provided under its accompanying MIT license.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. TO THE EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDERS ARE NOT LIABLE FOR CLAIMS OR DAMAGES ARISING FROM ITS USE.

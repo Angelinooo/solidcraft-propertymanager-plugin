@@ -1,0 +1,275 @@
+{
+  "id": "pannello-vincoli",
+  "name": "PropertyManager",
+  "version": "0.3.3",
+  "description": "A sketch PropertyManager with automatic selection updates.",
+  "capabilities": [
+    "commands@0.2",
+    "ui@0.1",
+    "design@0.1"
+  ],
+  "runtime": {
+    "module": "pannello.wasm",
+    "commands": [
+      "selection.get",
+      "sketch.inspect",
+      "sketch.delete",
+      "sketch.constraint.horizontal",
+      "sketch.constraint.vertical",
+      "sketch.constraint.parallel",
+      "sketch.constraint.perpendicular",
+      "sketch.constraint.collinear",
+      "sketch.constraint.equal",
+      "sketch.constraint.fix",
+      "document.revision",
+      "sketch.constraint.coincident",
+      "sketch.constraint.tangent",
+      "sketch.constraint.concentric",
+      "sketch.constraint.midpoint"
+    ],
+    "entries": [
+      {
+        "name": "refresh",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        },
+        "slots": [
+          {
+            "name": "Model",
+            "kind": "ribbon"
+          },
+          {
+            "name": "File",
+            "kind": "menu"
+          }
+        ]
+      },
+      {
+        "name": "remove",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "horizontal",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "vertical",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "parallel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "perpendicular",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "collinear",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "equal",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "fix",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "sync",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "apply",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    ],
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "vincoli",
+          "title": "PropertyManager",
+          "zones": [
+            "left",
+            "right",
+            "bottom"
+          ],
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "group": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "toolbar": [
+                    {
+                      "label": "Refresh",
+                      "icon": "refresh",
+                      "entry": "refresh"
+                    }
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "text": "Selected entities"
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/entita",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "label",
+                        "label": "Entity",
+                        "unit": null
+                      }
+                    ],
+                    "select": "none",
+                    "on_select": null,
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "text": "Existing relations"
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/righe",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "name",
+                        "label": "Relation",
+                        "unit": null
+                      },
+                      {
+                        "key": "code",
+                        "label": "ID",
+                        "unit": null
+                      },
+                      {
+                        "key": "expression",
+                        "label": "Dimension",
+                        "unit": null
+                      }
+                    ],
+                    "select": "single",
+                    "on_select": null,
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "button": {
+                    "label": "Delete relation",
+                    "entry": "remove",
+                    "icon": "delete"
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "text": "Add relations"
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/opzioni",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "name",
+                        "label": "Available relations",
+                        "unit": null
+                      }
+                    ],
+                    "select": "single",
+                    "on_select": "apply",
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "text": "Select a relation to apply it."
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
+    },
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 32,
+      "deadline_ms": 5000
+    }
+  }
+}

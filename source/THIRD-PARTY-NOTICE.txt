@@ -1,0 +1,1 @@
+The file wit/plugin.wit is derived from the SolidCraft project (https://github.com/tangency-labs/solidcraft), copyright 2026 SolidCraft contributors. It is included under the MIT license reproduced in SOLIDCRAFT-LICENSE-MIT.txt. SolidCraft also offers its code under the Apache 2.0 license. Third-party dependencies are listed in Cargo.lock.
