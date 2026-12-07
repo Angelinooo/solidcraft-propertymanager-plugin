@@ -45,12 +45,12 @@ function Selection-Identity($items) {
 $script:previousTab = $null
 $script:lastSwitchKey = ''
 function Update-PanelTab($items,$documentId) {
-  $valid=@($items).Count -gt 0 -and @($items | Where-Object { $_.type -notin @('sketch_curve','sketch_point') -or !$_.sketch }).Count -eq 0
+  $valid=@($items).Count -gt 0 -and @($items | Where-Object { $_.type -notin @('sketch_curve','sketch_point','sketch_constraint') -or ($_.type -ne 'sketch_constraint' -and !$_.sketch) }).Count -eq 0
   $activeSketch=$null
   if($valid){
     $doc=Command 'document.inspect' @{measure=$false;timeline=$false;bodies=$false;sketches=$false}
     $activeSketch=$doc.active_sketch
-    $valid=$null -ne $activeSketch -and @($items | Where-Object { $_.sketch -ne $activeSketch }).Count -eq 0
+    $valid=$null -ne $activeSketch -and @($items | Where-Object { $_.type -ne 'sketch_constraint' -and $_.sketch -ne $activeSketch }).Count -eq 0
   }
   $key=@{document_id=$documentId;selection=(Selection-Identity $items);active=$valid}|ConvertTo-Json -Depth 20 -Compress
   if($key -eq $script:lastSwitchKey){return}
@@ -72,7 +72,7 @@ while ($true) {
  try {
   Connect-App
   $info=Command 'plugin.inspect' @{path=$plugin}
-  if($info.manifest.id -ne 'pannello-vincoli' -or $info.manifest.version -ne '0.3.3'){throw 'Install PropertyManager 0.3.3 first.'}
+  if($info.manifest.id -ne 'pannello-vincoli' -or $info.manifest.version -ne '0.3.4'){throw 'Install PropertyManager 0.3.3 first.'}
   $approval=$info.approval
   Write-Host 'Automatic updates active. Close this window or press Ctrl+C to stop.'
   $last=''

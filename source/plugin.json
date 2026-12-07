@@ -1,7 +1,7 @@
 {
   "id": "pannello-vincoli",
   "name": "PropertyManager",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "A sketch PropertyManager with automatic selection updates.",
   "capabilities": [
     "commands@0.2",
@@ -25,7 +25,8 @@
       "sketch.constraint.coincident",
       "sketch.constraint.tangent",
       "sketch.constraint.concentric",
-      "sketch.constraint.midpoint"
+      "sketch.constraint.midpoint",
+      "document.inspect"
     ],
     "entries": [
       {
